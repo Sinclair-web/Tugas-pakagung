@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klinik Sehat — Detail Pasien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+        Klinik Sehat
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="index.html">Daftar Pasien</a></li>
+        <li><a href="form.html?mode=add">Tambah Pasien</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" id="patient-detail-container">
+
+    <a href="index.html" class="back-link" id="back-link-main">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Kembali ke Daftar Pasien
+    </a>
+
+    <div id="patient-not-found" style="display:none;">
+      <div class="card" style="padding:48px;text-align:center;">
+        <p style="font-size:1.1rem;font-weight:600;color:var(--gray-600);">Pasien tidak ditemukan</p>
+        <p style="color:var(--gray-400);margin-top:6px;">Silakan pilih pasien dari daftar.</p>
+        <a href="index.html" style="display:inline-block;margin-top:16px;padding:8px 20px;background:var(--primary);color:#fff;border-radius:var(--radius);font-weight:500;">Lihat Daftar Pasien</a>
+      </div>
+    </div>
+
+    <div id="patient-detail" style="display:none;">
+      <div class="detail-grid">
+
+        <!-- Biodata -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            Biodata Pasien
+          </div>
+          <div class="detail-card-body">
+            <div class="bio-header">
+              <span class="avatar avatar-teal avatar-lg" id="detail-avatar">AP</span>
+              <div class="bio-header-info">
+                <h3 id="detail-nama-header">-</h3>
+                <p id="detail-header-info">-</p>
+              </div>
+            </div>
+            <div class="bio-grid">
+              <div class="bio-item"><span class="label">Nama Lengkap</span><span class="value" id="detail-nama">-</span></div>
+              <div class="bio-item"><span class="label">No. Rekam Medis</span><span class="value" id="detail-id">-</span></div>
+              <div class="bio-item"><span class="label">Tempat, Tanggal Lahir</span><span class="value" id="detail-ttl">-</span></div>
+              <div class="bio-item"><span class="label">Jenis Kelamin</span><span class="value" id="detail-jk">-</span></div>
+              <div class="bio-item"><span class="label">Alamat</span><span class="value" id="detail-alamat">-</span></div>
+              <div class="bio-item"><span class="label">No. Telepon</span><span class="value" id="detail-telp">-</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Riwayat Alergi -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            Riwayat Alergi
+          </div>
+          <div class="detail-card-body">
+            <table class="detail-table">
+              <thead><tr><th>Jenis Alergi</th><th>Pemicu</th><th>Reaksi</th></tr></thead>
+              <tbody id="detail-alergi-body">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Catatan Kunjungan -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Catatan Kunjungan Sebelumnya
+          </div>
+          <div class="detail-card-body">
+            <div class="timeline" id="detail-timeline">
+            </div>
+          </div>
+        </div>
+
+        <!-- Informasi Asuransi -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Informasi Asuransi
+          </div>
+          <div class="detail-card-body">
+            <div class="insurance-info" id="detail-asuransi">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div style="display:flex;gap:12px;justify-content:center;padding:8px 0 24px;">
+          <a href="#" id="btn-edit" class="btn btn-primary">Edit Data Pasien</a>
+          <button id="btn-delete" class="btn btn-danger">Hapus Pasien</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">&copy; 2026 Klinik Sehat — Sistem Pendaftaran Pasien</div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

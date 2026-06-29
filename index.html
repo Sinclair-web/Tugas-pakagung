@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klinik Sehat — Daftar Pasien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+        Klinik Sehat
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="index.html" class="active">Daftar Pasien</a></li>
+        <li><a href="form.html?mode=add">Tambah Pasien</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Daftar Pasien</h1>
+        <p>Kelola jadwal konsultasi dan informasi pasien</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <div class="search-wrapper">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Cari pasien..." oninput="filterTable()">
+        </div>
+        <a href="form.html?mode=add" class="btn btn-primary">+ Tambah Pasien</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-responsive">
+        <table id="patientTable">
+          <thead>
+            <tr>
+              <th>No. Rekam Medis</th>
+              <th>Nama Pasien</th>
+              <th>Jadwal Konsultasi</th>
+              <th>Dokter Spesialis</th>
+              <th>Status Asuransi</th>
+              <th style="width:130px;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-info" id="resultCount">Memuat data...</div>
+      <div class="no-results" id="noResults">
+        <p style="font-size:1rem;font-weight:600;margin-bottom:4px;">Pasien tidak ditemukan</p>
+        <p>Coba gunakan kata kunci lain</p>
+      </div>
+    </div>
+
+    <div class="footer">&copy; 2026 Klinik Sehat — Sistem Pendaftaran Pasien</div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

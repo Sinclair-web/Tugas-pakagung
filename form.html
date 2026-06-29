@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klinik Sehat — Form Pasien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+        Klinik Sehat
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="index.html">Daftar Pasien</a></li>
+        <li><a href="form.html?mode=add" class="active">Tambah Pasien</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <a href="javascript:history.back()" class="back-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Kembali
+    </a>
+
+    <div class="form-card">
+      <div class="detail-card">
+        <div class="detail-card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/>
+          </svg>
+          <span id="formTitle">Tambah Pasien Baru</span>
+        </div>
+        <div class="detail-card-body">
+          <form id="patientForm" onsubmit="handleSubmit(event)">
+
+            <!-- ID -->
+            <div id="field-id" class="form-group">
+              <label class="form-label">No. Rekam Medis</label>
+              <input type="text" class="form-input" id="form-id" readonly disabled>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Nama Lengkap <span class="required">*</span></label>
+                <input type="text" class="form-input" id="field-nama" placeholder="Nama lengkap pasien" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tempat, Tanggal Lahir <span class="required">*</span></label>
+                <input type="text" class="form-input" id="field-ttl" placeholder="Contoh: Jakarta, 12 Maret 1981" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Jenis Kelamin <span class="required">*</span></label>
+                <select class="form-input" id="field-jk" required>
+                  <option value="">Pilih</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">No. Telepon <span class="required">*</span></label>
+                <input type="text" class="form-input" id="field-telp" placeholder="0812-3456-7890" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Alamat</label>
+              <textarea class="form-input form-textarea" id="field-alamat" placeholder="Alamat lengkap pasien" rows="2"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Jadwal Konsultasi <span class="required">*</span></label>
+                <input type="text" class="form-input" id="field-jadwal" placeholder="Contoh: 12 Jun 2026, 09:00" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Dokter Spesialis <span class="required">*</span></label>
+                <input type="text" class="form-input" id="field-dokter" placeholder="Contoh: dr. Firman (Sp. Jantung)" required>
+              </div>
+            </div>
+
+            <!-- Alergi -->
+            <div class="form-section-divider">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              Riwayat Alergi
+            </div>
+
+            <div id="alergi-container"></div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="addAlergiRow()" style="margin-top:8px;">+ Tambah Alergi</button>
+
+            <!-- Asuransi -->
+            <div class="form-section-divider" style="margin-top:24px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              Informasi Asuransi
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Jenis Asuransi</label>
+                <input type="text" class="form-input" id="field-asuransi-jenis" placeholder="BPJS Kesehatan / Swasta / -">
+              </div>
+              <div class="form-group">
+                <label class="form-label">No. Peserta</label>
+                <input type="text" class="form-input" id="field-asuransi-no" placeholder="Nomor peserta asuransi">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Status</label>
+                <select class="form-input" id="field-asuransi-status">
+                  <option value="Aktif">Aktif</option>
+                  <option value="Tidak Aktif">Tidak Aktif</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Faskes / Catatan</label>
+                <input type="text" class="form-input" id="field-asuransi-faskes" placeholder="Faskes tingkat 1 atau catatan">
+              </div>
+            </div>
+
+            <!-- Tombol -->
+            <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:28px;padding-top:20px;border-top:1px solid var(--gray-200);">
+              <a href="javascript:history.back()" class="btn btn-outline">Batal</a>
+              <button type="submit" class="btn btn-primary">Simpan Pasien</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">&copy; 2026 Klinik Sehat — Sistem Pendaftaran Pasien</div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/form.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initForm);
+  </script>
+</body>
+</html>
